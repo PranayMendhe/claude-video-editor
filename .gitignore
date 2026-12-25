@@ -1,0 +1,27 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.log
+
+# Media and generated work artifacts
+raw/*
+!raw/.gitkeep
+b-roll/*
+!b-roll/.gitkeep
+work/*
+!work/.gitkeep
+output/*
+!output/.gitkeep
+
+# Common large media extensions
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.webm
