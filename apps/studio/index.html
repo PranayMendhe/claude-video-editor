@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Video Editor — Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Claude Video Editor</div>
+      <select id="project-select" class="project-select">
+        <option value="">Select a project…</option>
+      </select>
+      <nav class="mode-tabs">
+        <button class="mode-tab active" data-mode="rough-cut">Rough Cut Review</button>
+        <button class="mode-tab" data-mode="beats">Beats, Timeline &amp; Notes</button>
+      </nav>
+      <div id="status-line" class="status-line"></div>
+    </header>
+
+    <main id="app">
+      <!-- ============== MODE 1: Rough Cut Review Player ============== -->
+      <section id="mode-rough-cut" class="mode-panel active">
+        <div class="player-column">
+          <video id="rc-video" class="player-video" controls></video>
+          <div class="transport-row">
+            <label class="toggle">
+              <input type="checkbox" id="skip-cuts-toggle" />
+              Skip Cut Segments
+            </label>
+            <button id="split-btn" class="btn">Split at Playhead</button>
+            <button id="toggle-keep-cut-btn" class="btn">Toggle Keep/Cut</button>
+            <button id="undo-btn" class="btn" title="Undo">↶ Undo</button>
+            <button id="redo-btn" class="btn" title="Redo">↷ Redo</button>
+            <span class="spacer"></span>
+            <button id="save-edl-btn" class="btn">Save EDL</button>
+            <button id="approve-rc-btn" class="btn btn-accent">Approve Rough Cut</button>
+            <button id="export-rc-btn" class="btn btn-primary">Export Rough Cut</button>
+          </div>
+          <canvas id="waveform-canvas" class="waveform-canvas" height="140"></canvas>
+          <div id="edl-summary" class="edl-summary"></div>
+        </div>
+        <div class="transcript-column">
+          <h2>Transcript</h2>
+          <p class="hint">Click a word to cut/restore it. Segment colors: <span class="chip chip-keep">keep</span> <span class="chip chip-cut">cut</span> <span class="chip chip-uncertain">uncertain</span></p>
+          <div id="word-transcript" class="word-transcript"></div>
+        </div>
+      </section>
+
+      <!-- ============== MODE 2: Beat Preview, Timeline & Notes ============== -->
+      <section id="mode-beats" class="mode-panel">
+        <div class="player-column">
+          <video id="beat-video" class="player-video" controls></video>
+          <div class="transport-row">
+            <button id="play-final-btn" class="btn">Play Final Stitched Video</button>
+            <span class="spacer"></span>
+            <button id="render-current-beat-btn" class="btn">Render This Beat</button>
+            <button id="render-all-beats-btn" class="btn">Render All Beats</button>
+            <button id="stitch-btn" class="btn btn-primary">Stitch Final</button>
+          </div>
+          <div id="beat-timeline" class="beat-timeline"></div>
+          <div id="beat-details" class="beat-details"></div>
+        </div>
+        <div class="notes-column">
+          <h2>Timestamped Notes</h2>
+          <div class="note-composer">
+            <textarea id="note-text" placeholder="Add a note at the current playhead…"></textarea>
+            <button id="add-note-btn" class="btn btn-primary">Add Note</button>
+          </div>
+          <div id="notes-list" class="notes-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

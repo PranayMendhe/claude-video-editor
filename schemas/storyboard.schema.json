@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claude-video-editor.local/schemas/storyboard.schema.json",
+  "title": "Storyboard",
+  "description": "A per-video storyboard authored by the /claude-edit skill: an ordered list of beats anchored to opening words in the transcript.",
+  "type": "object",
+  "required": ["slug", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Matches work/<slug>/ for this video."
+    },
+    "style": {
+      "type": "string",
+      "default": "default",
+      "description": "Name of the references/style*.json file to apply (without extension/prefix)."
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/beat" }
+    }
+  },
+  "$defs": {
+    "beat": {
+      "type": "object",
+      "required": ["id", "type", "openingWords"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Unique beat identifier; also used as the render cache key and the beat directory name."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["title", "talking-head", "split", "broll"]
+        },
+        "openingWords": {
+          "type": "string",
+          "description": "The first few words spoken at the start of this beat, used to anchor it into the transcript. May be empty for beats with no spoken anchor (e.g. a pure title card)."
+        },
+        "line": {
+          "type": "string",
+          "description": "The spoken line (or title text) covered by this beat."
+        },
+        "visualNotes": {
+          "type": "string"
+        },
+        "motionNotes": {
+          "type": "string"
+        },
+        "durationHint": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Extra seconds to hold after the anchored speech ends (e.g. for a title card with no spoken anchor, or b-roll held past the line)."
+        },
+        "durationSec": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Explicit override for the beat's rendered duration, bypassing anchor-derived timing."
+        },
+        "broll": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Relative paths (under b-roll/) to overlay assets. Required to be non-empty for type=broll and type=split."
+        },
+        "sourceClip": {
+          "type": "string",
+          "description": "Absolute or repo-relative path to a trimmed source clip to embed as assets/clip.mp4."
+        },
+        "lowerThird": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "title": { "type": "string" }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free-form authoring notes, not rendered."
+        }
+      }
+    }
+  }
+}
