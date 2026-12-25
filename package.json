@@ -1,0 +1,30 @@
+{
+  "name": "claude-video-editor",
+  "version": "1.0.0",
+  "description": "A 5-step local Claude Code video-editing workflow built on HyperFrames, faster-whisper, FFmpeg, and Playwright.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "verify-setup": "node scripts/verify-setup.mjs",
+    "transcribe": "python3 scripts/transcribe.py",
+    "rough-cut": "node scripts/rough-cut.mjs",
+    "export-rough-cut": "node scripts/export-rough-cut.mjs",
+    "resolve-storyboard": "node scripts/resolve-storyboard.mjs",
+    "render-beats": "node scripts/render-beats.mjs",
+    "stitch": "node scripts/stitch.mjs",
+    "studio": "node scripts/studio-server.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "hyperframes": "0.10.70",
+    "playwright": "^1.66.1"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

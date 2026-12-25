@@ -1,0 +1,40 @@
+{
+  "$schemaVersion": 1,
+  "name": "default",
+  "description": "Default visual style applied to generated HyperFrames beats. Copy this file to references/<name>.json to save a project-specific look.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "palette": {
+    "ground": "#0b0b0d",
+    "ink": "#f5f5f0",
+    "accent": "#ff5a36",
+    "muted": "#9a9aa5",
+    "captionBg": "#111114"
+  },
+  "typography": {
+    "fontDisplay": "Inter, \"Helvetica Neue\", sans-serif",
+    "fontMono": "\"JetBrains Mono\", monospace",
+    "titleSize": 96,
+    "lowerThirdSize": 44,
+    "captionSize": 52
+  },
+  "captions": {
+    "position": "bottom",
+    "bottomPadding": 180,
+    "maxWords": 4,
+    "highlightColor": "#ff5a36"
+  },
+  "lowerThird": {
+    "name": "",
+    "title": "",
+    "position": "bottom-left",
+    "margin": 96
+  },
+  "transitions": {
+    "default": "fade",
+    "durationSec": 0.4
+  }
+}
